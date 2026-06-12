@@ -5,10 +5,8 @@ import cors from "cors";
 import rateLimit from "express-rate-limit";
 import express from "express";
 import env from "../config/env.js";
+import cookieParser from "cookie-parser";
 export default function securityMiddleware(app) {
-  // middleware
-  app.use(helmet());
-
   app.use(
     cors({
       origin: env.CORS_ORIGIN.split(",").map((origin) => origin.trim()),
@@ -16,19 +14,18 @@ export default function securityMiddleware(app) {
     }),
   );
 
-  // wk particular ip se 15 min 100 req allow hoo
   app.use(
     rateLimit({
-      windowMs: env.RATELIMIT_WINDOWMS,
+      windowMs: env.RATELIMIT_WINDOW_MS,
       limit: env.RATELIMIT,
       legacyHeaders: true,
       message: "too many request try again after few minutes",
     }),
   );
-
+  app.use(helmet());
+  app.use(cookieParser());
   app.use(hpp());
   app.use(compression());
-  // kitne data frt se pas kar sakti hei backend tak data
   app.use(express.json({ limit: "3mb" }));
   app.use(express.urlencoded({ extended: true, limit: "3mb" }));
 }

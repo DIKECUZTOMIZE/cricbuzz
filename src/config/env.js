@@ -9,8 +9,19 @@ const envSchema = z.object({
   NODE_ENV: z.string().default(appConstant.NODE_ENV),
   LOGGER_LEVEL: z.string().default(appConstant.LOGGER_LEVEL),
   CORS_ORIGIN: z.string(),
-  RATELIMIT_WINDOWMS: z.coerce.number().default(appConstant.RATELIMIT_WINDOWMS),
+  RATELIMIT_WINDOW_MS: z.coerce
+    .number()
+    .default(appConstant.RATELIMIT_WINDOW_MS),
   RATELIMIT: z.coerce.number().default(appConstant.RATELIMIT),
+
+  GOOGLE_CLIENT_ID: z.string(),
+  GOOGLE_CLIENT_SECRET: z.string(),
+  GOOGLE_URL_CALLBACK: z.string(),
+
+  REFRESH_TOKEN_SECRET_KEY: z.string(),
+  ACCESS_TOKEN_SECRET_KEY: z.string(),
+
+  REDIRECT_URL: z.string(),
 });
 
 let parsEnv = envSchema.safeParse(process.env);

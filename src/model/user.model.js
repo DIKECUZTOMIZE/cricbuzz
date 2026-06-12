@@ -1,4 +1,5 @@
 import { Schema, model } from "mongoose";
+import { ROLES } from "../constant/model.constant.js";
 
 const userSchema = new Schema(
   {
@@ -26,12 +27,16 @@ const userSchema = new Schema(
       type: Boolean,
       default: false,
     },
+    picture: {
+      type: String,
+      default: "https://px.pixxo.io/test/user.png",
+    },
   },
   {
     timestamps: true,
   },
 );
 
-const userModel = model("User", userSchema);
+const UserModel = model("User", userSchema);
 
-export default userModel;
+export default UserModel;
